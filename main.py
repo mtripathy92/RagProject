@@ -2,8 +2,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import uvicorn
-
+from fastapi.middleware.cors import CORSMiddleware
 from app import TelecomRAGService
+from roleIdentification import check_access
 
 rag_service = TelecomRAGService()
 
@@ -19,17 +20,40 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Telecom Hybrid RAG API", lifespan=lifespan)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class UserDetails(BaseModel):
+    name: str
+    email: str
 
 class QuestionRequest(BaseModel):
     question: str
+    user: UserDetails
 
 
 @app.post("/ask")
 def ask(payload: QuestionRequest):
+    question = payload.question
+    user_name = payload.user.name
+    user_email = payload.user.email
+
+    print("Question:", question)
+    print("User:", user_name)
+    print("Email:", user_email)
+
     if not rag_service.is_ready:
         raise HTTPException(status_code=500, detail="RAG system not initialized properly.")
     try:
-        response = rag_service.ask(payload.question)
+        response = rag_service.ask(payload.question, user_email)
         return response
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

@@ -11,5 +11,17 @@ wheels/
 
 #Environment files
 .env
+# Lock
+*.lock
 
-.lock
+# Source maps
+*.map
+*.js.map
+*.css.map
+*.ts
+*.mjs
+*.cts
+*.cjs
+
+# Dependencies
+node_modules/

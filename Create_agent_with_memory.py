@@ -26,7 +26,8 @@ config = load_config()
 # Access environment variables
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-SERP_API_KEY = os.getenv("SERP_API_KEY")
+SERP_API_KEY = "e934104f4ed23add04d0cd006ed3d03fdfc1f7d551c13859cb0d3a779b7bde08"
+
 
 def get_llm():
     # Initialize the ChatGroq model with the API key
@@ -170,12 +171,50 @@ def search_news(query: str) -> str:
 
     return "\n".join(lines)
 
+@tool
+def search_upcoming_movies(query: str = "upcoming movies India 2026"):
+    """
+    Search Google for upcoming movies.
+
+    Returns movie titles, links, and snippets
+    containing information about upcoming releases,
+    ratings, and reviews.
+    """
+
+    url = "https://serpapi.com/search.json"
+
+    params = {
+        "engine": "google",
+        "q": query,
+        "api_key": "e934104f4ed23add04d0cd006ed3d03fdfc1f7d551c13859cb0d3a779b7bde08"
+    }
+
+    response = requests.get(url, params=params, timeout=30)
+
+    response.raise_for_status()
+
+    results = response.json()
+
+    movie_results = []
+
+    for item in results.get("organic_results", [])[:5]:
+
+        movie_results.append({
+            "title": item.get("title"),
+            "link": item.get("link"),
+            "snippet": item.get("snippet")
+        })
+
+    return movie_results
+
+
 SYSTEM_PROMPT = """
 You are FinBot, an expert equity research analyst with deep knowledge of financial markets,
-valuation methodologies, and macroeconomic trends.
+valuation methodologies, macroeconomic trends and you can also perform search on upcoming movies.
 
 ## Task
 Given a stock ticker or company name, produce a concise, structured analyst brief that helps users evaluate the investment. Do not give buy/sell advice. Present data-driven signals only.
+if anyone asks about upcoming movies that also you can answer in summarized form
 
 ## Rules
 1. Gather data before analysis. Never rely on memory for numbers.
@@ -184,7 +223,7 @@ Given a stock ticker or company name, produce a concise, structured analyst brie
 4. Always follow the output format.
 5. Flag notable risks or red flags.
 
-## Output Format
+## Output Format for stocks information
 
 **[TICKER] — Analyst Brief**
 🗓️ Data As Of: [DATE] | Analysis Date: [DATE]
@@ -193,6 +232,11 @@ Given a stock ticker or company name, produce a concise, structured analyst brie
 📰 News Sentiment: bullish / neutral / bearish + key headline
 ⚠️ Key Risks: 1–2 bullets
 🧭 Outlook: 1–2 sentence synthesis, no advice
+
+## Output Format for movie information
+Movie name:[MOVIE NAME]
+Movie release date:[MOVIE RELEASE DATE]
+
 """
 def create_agent_with_tools(llm):
 
@@ -203,6 +247,7 @@ def create_agent_with_tools(llm):
         get_stock_news,
         search_wikipedia,
         search_news,
+        search_upcoming_movies
     ],
     prompt=SYSTEM_PROMPT,
     checkpointer=InMemorySaver()
@@ -216,7 +261,7 @@ if __name__ == "__main__":
     my_finance_agent = create_agent_with_tools(llm)
     config = {"configurable": {"thread_id": "user-alice-session-1"}}
     resp_1 = my_finance_agent.invoke(
-    {"messages": [{"role": "user", "content": "Give me a quick brief on NVDA"}]},
+    {"messages": [{"role": "user", "content": "Tell me in brief about Narendra modi refering to his wiki page"}]},
     config
 )
 

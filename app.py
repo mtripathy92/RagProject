@@ -1,3 +1,4 @@
+from http.client import HTTPException
 import io
 import os
 import threading
@@ -18,6 +19,7 @@ from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_qdrant import FastEmbedSparse, QdrantVectorStore, RetrievalMode
 from transformers import AutoTokenizer
+from roleIdentification import check_access
 from routing import get_question_route
 from sql_rag import TicketSQLRAG
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS", "1")
@@ -232,26 +234,51 @@ Context:
 
 
     # Finds matching document snippets for a question and asks the AI to write a helpful answer
-    def ask(self, question: str) -> str:
+    def ask(self, question: str, email: str) -> str:
         """Real-time retrieval + LLM answer generation."""
         print("HIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii")
         if not self.is_ready:
             raise RuntimeError("RAG service is not initialized.")
         # Step 1: Identify the question route
         route_name = get_question_route(question)
-        print(f"Question==========>{question}Route Name=============================================>{route_name}")
 
-        # Step 2: SQL RAG
+        print(f"Question: {question}")
+        print(f"Selected Route: {route_name}")
+
+      
+        # Step 2: Check user permission
+        has_access = check_access(email, route_name)
+
+        if not has_access:
+            return {
+                "answer": "Access denied. You do not have permission to access this resource.",
+                "route": "NA",
+                "Query": "NA"
+            }
+
+        # Step 3: Execute SQL RAG
         if route_name == "sql_route":
             print("Selected Route: sql_route")
-            response,sql = self.sql_rag.ask(question)
-            return {"answer":response,"route":route_name,"Query":sql}
 
-        # Step 3: Vector RAG
+            response, sql = self.sql_rag.ask(question)
+
+            return {
+                "answer": response,
+                "route": route_name,
+                "Query": sql
+            }
+
+        # Step 4: Execute Vector RAG
         elif route_name == "vector_route":
-            print("Comes inside vector===================")
+            print("Selected Route: vector_route")
+
             response = self.chain.invoke(question)
-            return {"answer":response,"route":route_name,"Query":"NA"}
+
+            return {
+                "answer": response,
+                "route": route_name,
+                "Query": "NA"
+            }
 
 
 # Shortcut function that creates the service, runs setup, and returns just the answer chain

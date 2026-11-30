@@ -18,7 +18,7 @@ def load_config(config_path: Path | None = None) -> dict[str, Any]:
         return yaml.safe_load(f)
 
 
-class TiscketSQLRAG:
+class TicketSQLRAG:
 
     def __init__(self):        
         self.confs = load_config()

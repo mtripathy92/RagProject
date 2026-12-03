@@ -66,6 +66,7 @@ function AssistantPage() {
       }
 
       const data = await response.json();
+      console.log("Raw FastAPI response:", data);
 
       const assistantMessage = {
         type: "assistant",
@@ -85,6 +86,7 @@ function AssistantPage() {
         {
           type: "assistant",
           text: "Sorry, I couldn't connect to the AI service. Please check whether FastAPI is running and try again.",
+          
         },
       ]);
 

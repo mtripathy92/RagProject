@@ -1,13 +1,15 @@
 from contextlib import asynccontextmanager
+from datetime import datetime
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import uvicorn
 from fastapi.middleware.cors import CORSMiddleware
+from TelemetryLogger import TelemetryLogger
 from app import TelecomRAGService
 from roleIdentification import check_access
 
 rag_service = TelecomRAGService()
-
+telemetry_logger = TelemetryLogger("data/chain_telemetry.db")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -54,11 +56,26 @@ def ask(payload: QuestionRequest):
         raise HTTPException(status_code=500, detail="RAG system not initialized properly.")
     try:
         response = rag_service.ask(payload.question, user_email)
-        return response
+        response["user_email"] = user_email
+        response["user_name"] = user_name
+        response["timestamp"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        row_id = telemetry_logger.insert(response)
+        print(f"Response from RAG Service: {response}========>type: {type(response)}")
+        new_dict = {
+            "answer": response["answer"],
+            "route": response["route"],
+            "Query": response["sql_query"]
+        }
+        print(f"Returning to frontend: {new_dict}")
+        return new_dict
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 
 if __name__ == "__main__":
     # Runs local FastAPI instance on port 8000
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=8000
+    )

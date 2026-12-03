@@ -9,7 +9,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_groq import ChatGroq
 import pandas as pd
 import re
-
+from ChainTelemetry import ChainTelemetry
 import yaml
 
 def load_config(config_path: Path | None = None) -> dict[str, Any]:
@@ -25,6 +25,7 @@ class TicketSQLRAG:
         self.db_path = "data/telecom_support.db"
         self.conn = sqlite3.connect(self.db_path)
         self.db = SQLDatabase.from_uri(f"sqlite:///{self.db_path}")
+        self.telemetry = ChainTelemetry()
         # tables_df = pd.read_sql("SELECT * FROM support_tickets limit 5;", conn)
         # print(tables_df)
 
@@ -110,7 +111,3 @@ Be specific with numbers and facts from the data."""
         response = answer_prompt | self.llm
         return response.invoke({"question": question, "result": result}).content,sql       
     
-
-    def ask(self, question):
-        answer,sql = self.sql_rag_chain(question)
-        return answer,sql

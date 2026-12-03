@@ -3,6 +3,7 @@ import io
 import os
 import threading
 from pathlib import Path
+import time
 from typing import Any
 from dotenv import load_dotenv
 import pandas as pd
@@ -22,6 +23,10 @@ from transformers import AutoTokenizer
 from roleIdentification import check_access
 from routing import get_question_route
 from sql_rag import TicketSQLRAG
+from ChainTelemetry import ChainTelemetry
+import re
+from langchain_core.messages import AIMessage
+from langchain_core.output_parsers import StrOutputParser
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS", "1")
 
 load_dotenv()
@@ -41,6 +46,7 @@ class TelecomRAGService:
     # Runs when creating a TelecomRAGService object; sets up initial blank/empty states
     def __init__(self, config: dict[str, Any] | None = None) -> None:
         self.confs = config if config is not None else load_config()
+        self.telemetry = ChainTelemetry()
         print("************")
         print(self.confs)
         self._lock = threading.Lock()  # Safety lock so setup doesn't collide if triggered twice at once
@@ -50,7 +56,8 @@ class TelecomRAGService:
         self.retriever = None  # Will act as the "librarian" that finds the most relevant snippets
         self.chain = None  # Will hold the full pipeline: find info -> build prompt -> ask AI -> return answer
         self.sql_rag = TicketSQLRAG()
-
+    
+    
     # Quick check (True/False) telling callers whether the system is ready to answer questions
     @property
     def is_ready(self) -> bool:
@@ -160,6 +167,7 @@ class TelecomRAGService:
         print(f"**************************************vectorstore: {vectorstore}")
 
         # Configure search to return up to 5 (k=5) matching snippets above a minimum relevance score (0.1)
+        
         retriever = vectorstore.as_retriever(
             search_type="similarity_score_threshold",
             search_kwargs={"score_threshold": 0.1, "k": 5},
@@ -201,7 +209,6 @@ Context:
             {"context": retriever | _format_docs, "question": RunnablePassthrough()}
             | prompt_template
             | llm
-            | StrOutputParser()
         )
         return vectorstore, retriever, chain
 
@@ -251,34 +258,37 @@ Context:
 
         if not has_access:
             return {
-                "answer": "Access denied. You do not have permission to access this resource.",
-                "route": "NA",
-                "Query": "NA"
-            }
+'route': 'NA', 
+'answer': 'Access denied. You do not have permission to access this resource.', 
+'sql_query': 'NA', 
+'input_tokens': None, 
+'output_tokens': None, 
+'total_tokens': None, 
+'model_name': 'NA', 
+'retriever_ms': 'NA', 
+'llm_ms': None, 
+'total_ms': None, 
+'effectiveness': {'has_select': None, 'question_overlap': None, 'context_overlap': None}}
 
         # Step 3: Execute SQL RAG
         if route_name == "sql_route":
             print("Selected Route: sql_route")
-
-            response, sql = self.sql_rag.ask(question)
-
-            return {
-                "answer": response,
-                "route": route_name,
-                "Query": sql
-            }
+            response = self.telemetry.run_sql_rag(self.sql_rag, question)
+            print("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+            print(f"Response from SQL route: {response}========>type: {type(response)}")
+            return response
+            
 
         # Step 4: Execute Vector RAG
         elif route_name == "vector_route":
             print("Selected Route: vector_route")
-
+            t1 = time.perf_counter()
             response = self.chain.invoke(question)
-
-            return {
-                "answer": response,
-                "route": route_name,
-                "Query": "NA"
-            }
+            invocation_time = (time.perf_counter() - t1) * 1000
+            print("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+            print(f"Response from Vector route: {response}========>type: {type(response)}")
+            full_response = self.telemetry.parse_rag_response(response=response, total_ms=invocation_time)
+            return full_response
 
 
 # Shortcut function that creates the service, runs setup, and returns just the answer chain

@@ -8,6 +8,7 @@ export const msalConfig = {
     },
 
     cache: {
-        cacheLocation: "sessionStorage"
+        cacheLocation: "sessionStorage",
+        storeAuthStateInCookie: false
     },
 };

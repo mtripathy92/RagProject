@@ -100,16 +100,14 @@ function AssistantPage() {
 
   return (
     <div className="app-container">
-      <header className="header">
-        <div className="brand">
-          <div className="brand-icon">T</div>
-          <div>
-            <h2>Telecom AI Assistant</h2>
-            <p>Intelligent Customer Support</p>
-          </div>
-        </div>
-        <span className="status">● Online</span>
-      </header>
+        <header className="workspace-banner">
+    <div className="workspace-content">
+      <h1>Your AI Support Workspace</h1>
+      <p>
+        Get instant answers, explore insights, and resolve customer issues.
+      </p>
+    </div>
+  </header>
 
       <main className="chat-container">
         <section className="welcome-section">

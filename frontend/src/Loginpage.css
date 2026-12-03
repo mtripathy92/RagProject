@@ -1,0 +1,254 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px;
+    background:
+        radial-gradient(circle at 90% 10%, #69b5ff 0%, transparent 35%),
+        linear-gradient(135deg, #d9eaff, #eef5ff, #c8e2ff);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Left illustration */
+
+.login-visual {
+    width: 56%;
+    min-height: 700px;
+    overflow: hidden;
+    border-radius: 22px 0 0 22px;
+    background: #061b46;
+}
+
+.login-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 700px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Right login panel */
+
+.login-panel {
+    width: 44%;
+    min-height: 700px;
+    background: #ffffff;
+    border-radius: 0 22px 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    box-shadow: 0 15px 45px rgba(20, 65, 130, 0.15);
+}
+
+.login-content {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+/* Microsoft branding */
+
+.microsoft-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    color: #666;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.ms-logo,
+.button-ms-logo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    width: 28px;
+    height: 28px;
+}
+
+.ms-logo span,
+.button-ms-logo span {
+    display: block;
+}
+
+.ms-red { background: #f25022; }
+.ms-green { background: #7fba00; }
+.ms-blue { background: #00a4ef; }
+.ms-yellow { background: #ffb900; }
+
+/* Login heading */
+
+.login-content h1 {
+    color: #10234f;
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.login-description {
+    color: #34466c;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 45px;
+}
+
+/* Sign in button */
+
+.microsoft-login-button {
+    width: 100%;
+    min-height: 65px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #0866df, #0750c5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 20px rgba(0, 91, 210, 0.2);
+}
+
+.microsoft-login-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 91, 210, 0.3);
+    background: linear-gradient(100deg, #0758c7, #063eaa);
+}
+
+.microsoft-login-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.login-arrow {
+    font-size: 25px;
+}
+
+/* Divider */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.login-divider span {
+    height: 1px;
+    flex: 1;
+    background: #d5dce8;
+}
+
+.login-divider p {
+    color: #263b65;
+    margin: 0;
+}
+
+/* Security message */
+
+.security-notice {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    background: #edf4ff;
+    padding: 20px;
+    border-radius: 13px;
+    color: #18366c;
+}
+
+.security-icon {
+    font-size: 32px;
+    color: #0866df;
+}
+
+.security-notice strong {
+    font-size: 14px;
+}
+
+.security-notice p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-error {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #b42318;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.login-footer {
+    margin-top: 45px;
+    color: #22324d;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+    .login-page {
+        padding: 20px;
+    }
+
+    .login-visual {
+        width: 48%;
+    }
+
+    .login-panel {
+        width: 52%;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    .login-page {
+        padding: 15px;
+        flex-direction: column;
+    }
+
+    .login-visual {
+        width: 100%;
+        min-height: 250px;
+        height: 250px;
+        border-radius: 18px 18px 0 0;
+    }
+
+    .login-visual img {
+        min-height: 250px;
+    }
+
+    .login-panel {
+        width: 100%;
+        min-height: 550px;
+        border-radius: 0 0 18px 18px;
+        padding: 30px 22px;
+    }
+
+    .microsoft-brand {
+        margin-bottom: 30px;
+    }
+
+    .login-content h1 {
+        font-size: 30px;
+    }
+}

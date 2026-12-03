@@ -168,7 +168,7 @@ body {
 
 .footer-text {
   text-align: center;
-  color: #94a3b8;
+  color: #16273e;
   font-size: 12px;
   margin-top: 25px;
 }
@@ -190,3 +190,363 @@ body {
     margin-top: 30px;
   }
 }
+
+
+/* =================================
+   AUTHENTICATED APP HEADER
+================================= */
+
+.app-header {
+    height: 76px;
+    width: 100%;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e5eaf2;
+    box-shadow: 0 2px 8px rgba(20, 45, 90, 0.04);
+}
+
+/* Application branding */
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0879ed, #073e9d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.app-brand-text h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #142b52;
+    font-weight: 700;
+}
+
+.app-brand-text p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #71809a;
+}
+
+/* User profile */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e4efff;
+    color: #075bc4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.user-name {
+    color: #1c2e50;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-role {
+    color: #8491a7;
+    font-size: 11px;
+}
+
+/* Logout button */
+
+.logout-button {
+    padding: 10px 17px;
+    border: 1px solid #dce4f0;
+    border-radius: 9px;
+    background: white;
+    color: #334768;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #fff1f1;
+    border-color: #f2c4c4;
+    color: #c03939;
+}
+
+/* Assistant page spacing */
+
+.assistant-container {
+    padding: 25px;
+}
+
+/* Responsive header */
+
+@media (max-width: 600px) {
+    .app-header {
+        padding: 0 14px;
+        height: 68px;
+    }
+
+    .app-brand-text h2 {
+        font-size: 15px;
+    }
+
+    .app-brand-text p {
+        font-size: 10px;
+    }
+
+    .app-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .user-details {
+        display: none;
+    }
+
+    .logout-button {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .assistant-container {
+        padding: 12px;
+    }
+}
+
+/* Logout confirmation popup */
+
+.logout-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 25, 50, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.logout-modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 18px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalAppear 0.2s ease-out;
+}
+
+.logout-modal-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff1f1;
+    color: #d14343;
+    font-size: 30px;
+}
+
+.logout-modal h2 {
+    color: #142b52;
+    margin-bottom: 12px;
+}
+
+.logout-modal p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.logout-modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.logout-modal-actions button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-logout {
+    background: white;
+    border: 1px solid #dce4f0;
+    color: #334768;
+}
+
+.cancel-logout:hover {
+    background: #f1f5f9;
+}
+
+.confirm-logout {
+    background: #dc3636;
+    border: 1px solid #dc3636;
+    color: white;
+}
+
+.confirm-logout:hover {
+    background: #b91c1c;
+}
+
+
+/* =================================
+   AI WORKSPACE BANNER
+================================= */
+
+.workspace-banner {
+    width: 100%;
+    min-height: 130px;
+    padding: 28px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: linear-gradient(
+        110deg,
+        #123b86 0%,
+        #1558b5 65%,
+        #3986df 100%
+    );
+
+    border-radius: 12px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle decorative background */
+
+.workspace-banner::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: 70px;
+    top: -120px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.035),
+        0 0 0 50px rgba(255,255,255,0.025);
+    pointer-events: none;
+}
+
+.workspace-content {
+    position: relative;
+    z-index: 1;
+}
+
+.workspace-content h1 {
+    margin: 0 0 10px;
+    font-size: 29px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.workspace-content p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #e0edff;
+}
+
+.workspace-status {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border-radius: 25px;
+    background: rgba(0, 100, 75, 0.75);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+/* Responsive workspace banner */
+
+@media (max-width: 600px) {
+    .workspace-banner {
+        min-height: 120px;
+        padding: 22px 18px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .workspace-content h1 {
+        font-size: 21px;
+    }
+
+    .workspace-content p {
+        font-size: 13px;
+    }
+
+    .workspace-status {
+        font-size: 11px;
+        padding: 7px 12px;
+    }
+}
+
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+

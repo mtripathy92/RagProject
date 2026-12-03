@@ -40,14 +40,15 @@ def check_access(email: str, resource: str) -> bool:
         # User does not exist
         if result is None:
             return False
-
+        # print(result)
+        # print(result[0])
         # Return permission value as Boolean
         return bool(result[0])
 
     finally:
         connection.close()
 
-#         # from access_control import check_access
+# from access_control import check_access
 
 # email = "mtripathy.iems@gmail.com"
 
